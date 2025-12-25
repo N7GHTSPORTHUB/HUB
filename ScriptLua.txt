@@ -1,0 +1,2858 @@
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local CoreGui = game:GetService("CoreGui")
+local LocalPlayer = Players.LocalPlayer
+
+if CoreGui:FindFirstChild("RtxDesyncV2") then
+    CoreGui.RtxDesyncV2:Destroy()
+end
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "N7GHTSPORT Hub"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+
+local iconButton = Instance.new("ImageButton")
+iconButton.Size = UDim2.new(0, 60, 0, 60)
+iconButton.Position = UDim2.new(0, 10, 0.5, -30)
+iconButton.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+iconButton.BackgroundTransparency = 0
+iconButton.Image = "rbxassetid://138388353345164"
+iconButton.Active = true
+iconButton.Draggable = true
+iconButton.Parent = screenGui
+
+local iconCorner = Instance.new("UICorner")
+iconCorner.CornerRadius = UDim.new(1, 0)
+iconCorner.Parent = iconButton
+
+local iconStroke = Instance.new("UIStroke")
+iconStroke.Color = Color3.fromRGB(0, 60, 120)
+iconStroke.Thickness = 2
+iconStroke.Parent = iconButton
+
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 180, 0, 230)
+mainFrame.Position = UDim2.new(1, -370, 0, 10)
+mainFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+mainFrame.BackgroundTransparency = 0.2
+mainFrame.BorderSizePixel = 0
+mainFrame.Active = true
+mainFrame.Draggable = true
+mainFrame.Visible = true
+mainFrame.Parent = screenGui
+
+local frameCorner = Instance.new("UICorner")
+frameCorner.CornerRadius = UDim.new(0, 10)
+frameCorner.Parent = mainFrame
+
+local frameStroke = Instance.new("UIStroke")
+frameStroke.Color = Color3.fromRGB(0, 60, 120)
+frameStroke.Thickness = 2
+frameStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+frameStroke.Parent = mainFrame
+
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Size = UDim2.new(1, 0, 0, 20)
+titleLabel.BackgroundTransparency = 1
+titleLabel.Text = "N7GHTSPORT Hub"
+titleLabel.Font = Enum.Font.Arcade
+titleLabel.TextSize = 12
+titleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+titleLabel.Parent = mainFrame
+
+local tiktokLabelTop = Instance.new("TextLabel")
+tiktokLabelTop.Size = UDim2.new(1, 0, 0, 16)
+tiktokLabelTop.BackgroundTransparency = 1
+tiktokLabelTop.Text = "Tiktok: dxvz7dt 👑"
+tiktokLabelTop.Font = Enum.Font.Arcade
+tiktokLabelTop.TextSize = 7
+tiktokLabelTop.TextColor3 = Color3.fromRGB(255, 255, 255)
+tiktokLabelTop.Parent = mainFrame
+
+-- Sistema Rainbow para o TikTok label
+local hue = 0
+RunService.RenderStepped:Connect(function()
+    hue = (hue + 0.5) % 360
+    local color = Color3.fromHSV(hue / 360, 1, 1)
+    tiktokLabelTop.TextColor3 = color
+end)
+
+local layout = Instance.new("UIListLayout")
+layout.Padding = UDim.new(0, 4)
+layout.FillDirection = Enum.FillDirection.Vertical
+layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+layout.VerticalAlignment = Enum.VerticalAlignment.Top
+layout.SortOrder = Enum.SortOrder.LayoutOrder
+layout.Parent = mainFrame
+
+layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+    mainFrame.Size = UDim2.new(0, mainFrame.Size.X.Offset, 0, layout.AbsoluteContentSize.Y + 10)
+end)
+
+local function createButtonRow(nome1, nome2)
+    local container = Instance.new("Frame")
+    container.Size = UDim2.new(0, 160, 0, 26)
+    container.BackgroundTransparency = 1
+    container.Parent = mainFrame
+    
+    local button1 = Instance.new("TextButton")
+    button1.Size = UDim2.new(0, 75, 0, 26)
+    button1.Position = UDim2.new(0, 0, 0, 0)
+    button1.Text = nome1
+    button1.Font = Enum.Font.Arcade
+    button1.TextSize = 7
+    button1.TextColor3 = Color3.fromRGB(255, 255, 255)
+    button1.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+    button1.AutoButtonColor = false
+    button1.Parent = container
+    
+    local corner1 = Instance.new("UICorner")
+    corner1.CornerRadius = UDim.new(0, 6)
+    corner1.Parent = button1
+    
+    local button2 = Instance.new("TextButton")
+    button2.Size = UDim2.new(0, 75, 0, 26)
+    button2.Position = UDim2.new(0, 80, 0, 0)
+    button2.Text = nome2
+    button2.Font = Enum.Font.Arcade
+    button2.TextSize = 7
+    button2.TextColor3 = Color3.fromRGB(255, 255, 255)
+    button2.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+    button2.AutoButtonColor = false
+    button2.Parent = container
+    
+    local corner2 = Instance.new("UICorner")
+    corner2.CornerRadius = UDim.new(0, 6)
+    corner2.Parent = button2
+    
+    return button1, button2
+end
+
+-- Função para criar linha com 3 botões
+local function createTripleButtonRow(nome1, nome2, nome3)
+    local container = Instance.new("Frame")
+    container.Size = UDim2.new(0, 160, 0, 32)
+    container.BackgroundTransparency = 1
+    container.Parent = mainFrame
+    
+    local button1 = Instance.new("TextButton")
+    button1.Size = UDim2.new(0, 50, 0, 32)
+    button1.Position = UDim2.new(0, 0, 0, 0)
+    button1.Text = nome1
+    button1.Font = Enum.Font.Arcade
+    button1.TextSize = 10
+    button1.TextColor3 = Color3.fromRGB(255, 255, 255)
+    button1.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+    button1.AutoButtonColor = false
+    button1.Parent = container
+    
+    local corner1 = Instance.new("UICorner")
+    corner1.CornerRadius = UDim.new(0, 6)
+    corner1.Parent = button1
+    
+    local button2 = Instance.new("TextButton")
+    button2.Size = UDim2.new(0, 50, 0, 32)
+    button2.Position = UDim2.new(0, 55, 0, 0)
+    button2.Text = nome2
+    button2.Font = Enum.Font.Arcade
+    button2.TextSize = 10
+    button2.TextColor3 = Color3.fromRGB(255, 255, 255)
+    button2.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+    button2.AutoButtonColor = false
+    button2.Parent = container
+    
+    local corner2 = Instance.new("UICorner")
+    corner2.CornerRadius = UDim.new(0, 6)
+    corner2.Parent = button2
+    
+    local button3 = Instance.new("TextButton")
+    button3.Size = UDim2.new(0, 50, 0, 32)
+    button3.Position = UDim2.new(0, 110, 0, 0)
+    button3.Text = nome3
+    button3.Font = Enum.Font.Arcade
+    button3.TextSize = 10
+    button3.TextColor3 = Color3.fromRGB(255, 255, 255)
+    button3.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+    button3.AutoButtonColor = false
+    button3.Parent = container
+    
+    local corner3 = Instance.new("UICorner")
+    corner3.CornerRadius = UDim.new(0, 6)
+    corner3.Parent = button3
+    
+    return button1, button2, button3
+end
+
+-- NOVA ORGANIZAÇÃO: Linha com 3 ESPs
+local espBaseBtn, espPlayerBtn, espBestBtn = createTripleButtonRow("ESP Base", "ESP Player", "ESP Best")
+local rainbowBaseBtn, lineBaseBtn = createButtonRow("Rainbow Base", "Line Base")
+-- Resto dos botões
+local laserCapBtn, antiTurretBtn = createButtonRow("Laser cap", "Anti-turret")
+local xrayBtn, antiBeeBtn = createButtonRow("X-ray", "Anti-Bee")
+local speedBoostBtn, autoKickBtn = createButtonRow("Speed boost", "Auto-Kick")
+
+-- Botão Stealer Menu ocupando linha inteira
+local stealerMenuContainer = Instance.new("Frame")
+stealerMenuContainer.Size = UDim2.new(0, 160, 0, 26)
+stealerMenuContainer.BackgroundTransparency = 1
+stealerMenuContainer.Parent = mainFrame
+
+local stealerMenuBtn = Instance.new("TextButton")
+stealerMenuBtn.Size = UDim2.new(0, 160, 0, 26)
+stealerMenuBtn.Position = UDim2.new(0, 0, 0, 0)
+stealerMenuBtn.Text = "Stealer Menu"
+stealerMenuBtn.Font = Enum.Font.Arcade
+stealerMenuBtn.TextSize = 9
+stealerMenuBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+stealerMenuBtn.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+stealerMenuBtn.AutoButtonColor = false
+stealerMenuBtn.Parent = stealerMenuContainer
+
+local stealerMenuCorner = Instance.new("UICorner")
+stealerMenuCorner.CornerRadius = UDim.new(0, 6)
+stealerMenuCorner.Parent = stealerMenuBtn
+
+-- Estados das funcionalidades
+local espBaseActive = false
+local espPlayerActive = false
+local espBestActive = false
+local rainbowBaseActive = false
+local lineBaseActive = false
+local laserCapActive = false
+local antiTurretActive = false
+local xrayActive = false
+local antiBeeActive = false
+local speedBoostActive = false
+local autoKickActive = false
+local autoStealActive = false
+
+local stealerFrame = nil
+local autoStealBtn = nil -- Variável global para o botão Auto Steal
+
+
+-- Variáveis e funções para Auto Steal
+local ProximityPromptService = game:GetService("ProximityPromptService")
+local promptConnections = {}
+
+local function disconnectAllPrompts()
+    for _, connection in ipairs(promptConnections) do
+        connection:Disconnect()
+    end
+    promptConnections = {}
+end
+
+local function onPromptShown(prompt)
+    if autoStealActive and prompt and string.find(prompt.ActionText:lower(), "steal") then
+        prompt:InputHoldBegin()
+    end
+end
+
+local function enableAutoSteal()
+    disconnectAllPrompts()
+    table.insert(promptConnections, ProximityPromptService.PromptShown:Connect(onPromptShown))
+    
+    local Workspace = game:GetService("Workspace")
+    for _, prompt in ipairs(Workspace:GetDescendants()) do
+        if prompt:IsA("ProximityPrompt") and string.find(prompt.ActionText:lower(), "steal") then
+            onPromptShown(prompt)
+        end
+    end
+end
+
+local function disableAutoSteal()
+    disconnectAllPrompts()
+end
+
+local function toggleAutoSteal()
+    autoStealActive = not autoStealActive
+    
+    if autoStealActive then
+        autoStealBtn.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
+        enableAutoSteal()
+    else
+        autoStealBtn.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+        disableAutoSteal()
+    end
+end
+
+-- ==================== ESP BASE FUNCIONAMENTO ====================
+local Workspace = game:GetService("Workspace")
+local lteInstances = {}
+local espBaseConnection = nil
+
+local function limpezaESPBase()
+    for plotName, billboard in pairs(lteInstances) do
+        if billboard and billboard.Parent then
+            pcall(function() billboard:Destroy() end)
+        end
+    end
+    lteInstances = {}
+
+    if espBaseConnection then
+        espBaseConnection:Disconnect()
+        espBaseConnection = nil
+    end
+end
+
+local function updateESPBase()
+    if not espBaseActive then return end
+
+    local plotsFolder = Workspace:FindFirstChild("Plots")
+    if not plotsFolder then
+        limpezaESPBase()
+        return
+    end
+
+    for _, plot in ipairs(plotsFolder:GetChildren()) do
+        local ok, timeLabel = pcall(function()
+            return plot:FindFirstChild("Purchases", true)
+                and plot.Purchases:FindFirstChild("PlotBlock", true)
+                and plot.Purchases.PlotBlock:FindFirstChild("Main", true)
+                and plot.Purchases.PlotBlock.Main:FindFirstChild("BillboardGui", true)
+                and plot.Purchases.PlotBlock.Main.BillboardGui:FindFirstChild("RemainingTime", true)
+        end)
+
+        if ok and timeLabel and timeLabel:IsA("TextLabel") then
+            local espName = "LockTimeESP_" .. plot.Name
+            local existingBillboard = plot:FindFirstChild(espName)
+            local displayText = timeLabel.Text
+
+            if not existingBillboard then
+                local billboard = Instance.new("BillboardGui")
+                billboard.Name = espName
+                billboard.Size = UDim2.new(0, 250, 0, 40)
+                billboard.StudsOffset = Vector3.new(0, 6, 0)
+                billboard.AlwaysOnTop = true
+                billboard.MaxDistance = 1000
+                billboard.Enabled = true
+
+                pcall(function()
+                    local adornee = plot:FindFirstChild("Purchases", true)
+                        and plot.Purchases:FindFirstChild("PlotBlock", true)
+                        and plot.Purchases.PlotBlock:FindFirstChild("Main", true)
+                    if adornee then
+                        billboard.Adornee = adornee
+                    end
+                end)
+
+                local label = Instance.new("TextLabel")
+                label.Name = "TextLabel"
+                label.Text = displayText
+                label.Size = UDim2.new(1, 0, 1, 0)
+                label.BackgroundTransparency = 1
+                label.TextScaled = false
+                label.TextSize = 24
+                label.TextColor3 = Color3.fromRGB(138, 43, 226) -- Roxo
+                label.TextStrokeColor3 = Color3.new(0, 0, 0)
+                label.TextStrokeTransparency = 0
+                label.Font = Enum.Font.SourceSansBold
+                label.Parent = billboard
+
+                billboard.Parent = plot
+                lteInstances[plot.Name] = billboard
+            else
+                local label = existingBillboard:FindFirstChild("TextLabel")
+                if label and label:IsA("TextLabel") then
+                    label.Text = displayText
+                    label.TextColor3 = Color3.fromRGB(138, 43, 226) -- Roxo
+                    label.TextSize = 24
+                end
+                lteInstances[plot.Name] = existingBillboard
+            end
+        else
+            local espName = "LockTimeESP_" .. plot.Name
+            local existingBillboard = plot:FindFirstChild(espName)
+            if existingBillboard then
+                pcall(function() existingBillboard:Destroy() end)
+                lteInstances[plot.Name] = nil
+            end
+        end
+    end
+end
+
+local function iniciarESPBase()
+    limpezaESPBase()
+    
+    espBaseConnection = RunService.Heartbeat:Connect(function()
+        local success, err = pcall(updateESPBase)
+        if not success then
+            warn("Erro no ESP Base:", err)
+        end
+    end)
+end
+
+local function stopESPBase()
+    limpezaESPBase()
+end
+
+-- ==================== ESP PLAYER FUNCIONAMENTO ====================
+local ESPs = {}
+
+local function criarESPPlayer(player)
+    if player == LocalPlayer then return end
+    
+    local function setupESP()
+        local character = player.Character
+        if not character then return end
+        
+        local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+        if not humanoidRootPart then return end
+        
+        -- Remover ESP existente
+        if ESPs[player] then
+            ESPs[player]:Destroy()
+        end
+        
+        -- Criar BillboardGui simples
+        local espGui = Instance.new("BillboardGui")
+        espGui.Name = "ESP_" .. player.Name
+        espGui.Size = UDim2.new(0, 150, 0, 40)
+        espGui.AlwaysOnTop = true
+        espGui.MaxDistance = 1000
+        espGui.Adornee = humanoidRootPart
+        espGui.Enabled = espPlayerActive
+        espGui.Parent = humanoidRootPart
+        
+        -- Label apenas com o nome do player
+        local nameLabel = Instance.new("TextLabel")
+        nameLabel.Size = UDim2.new(1, 0, 1, 0)
+        nameLabel.BackgroundTransparency = 1
+        nameLabel.Text = player.Name
+        nameLabel.TextColor3 = Color3.fromRGB(255, 255, 0) -- Amarelo
+        nameLabel.TextStrokeTransparency = 0
+        nameLabel.TextStrokeColor3 = Color3.new(0, 0, 0)
+        nameLabel.TextSize = 20
+        nameLabel.Font = Enum.Font.GothamBold
+        nameLabel.Parent = espGui
+        
+        ESPs[player] = espGui
+    end
+    
+    if player.Character then
+        setupESP()
+    end
+    
+    player.CharacterAdded:Connect(setupESP)
+    player.CharacterRemoving:Connect(function()
+        if ESPs[player] then
+            ESPs[player]:Destroy()
+            ESPs[player] = nil
+        end
+    end)
+end
+
+local function iniciarESPPlayer()
+    -- Ativar ESP para todos os players
+    for _, player in ipairs(Players:GetPlayers()) do
+        if player ~= LocalPlayer then
+            criarESPPlayer(player)
+        end
+    end
+    
+    -- Ativar todos os ESPs existentes
+    for _, esp in pairs(ESPs) do
+        if esp then
+            esp.Enabled = true
+        end
+    end
+end
+
+local function stopESPPlayer()
+    -- Desativar todos os ESPs
+    for _, esp in pairs(ESPs) do
+        if esp then
+            esp.Enabled = false
+        end
+    end
+end
+
+local function limparESPPlayer()
+    for _, esp in pairs(ESPs) do
+        if esp then
+            esp:Destroy()
+        end
+    end
+    ESPs = {}
+end
+
+-- Conectar novos players para ESP Player
+Players.PlayerAdded:Connect(function(player)
+    criarESPPlayer(player)
+    if espPlayerActive and ESPs[player] then
+        ESPs[player].Enabled = true
+    end
+end)
+
+-- ==================== RAINBOW BASE FUNCIONAMENTO ====================
+local rainbowParts = {}
+local rainbowConnection = nil
+
+local function GetPlayerBase()
+    local plots = Workspace:FindFirstChild("Plots")
+    if not plots then return end
+    
+    for _, plot in pairs(plots:GetChildren()) do
+        local sign = plot:FindFirstChild("PlotSign")
+        if sign then
+            local yourbase = sign:FindFirstChild("YourBase")
+            if yourbase and yourbase.Enabled then
+                local hitbox = plot:FindFirstChild("DeliveryHitbox")
+                if hitbox then
+                    return plot
+                end
+            end
+        end
+    end
+end
+
+local function GetRainbowParts()
+    rainbowParts = {}
+    local plot = GetPlayerBase()
+    if not plot then 
+        warn("Base não encontrada")
+        return 
+    end
+    
+    for _, v in pairs(plot:GetDescendants()) do
+        if v:IsA("BasePart") and v.Transparency < 1 then
+            table.insert(rainbowParts, v)
+        end
+    end
+    
+    if #rainbowParts == 0 then
+        for _, v in pairs(plot:GetDescendants()) do
+            if v:IsA("BasePart") then
+                table.insert(rainbowParts, v)
+            end
+        end
+    end
+    
+    print("Rainbow Base: encontradas " .. #rainbowParts .. " partes")
+end
+
+local function StartRainbowBase()
+    if rainbowConnection then
+        rainbowConnection:Disconnect()
+    end
+    
+    GetRainbowParts()
+    
+    if #rainbowParts == 0 then
+        warn("Rainbow Base: Nenhuma parte encontrada")
+        return
+    end
+    
+    local h = 0
+    rainbowConnection = RunService.Heartbeat:Connect(function()
+        if not rainbowBaseActive then return end
+        
+        h = h + 0.005
+        if h > 1 then h = 0 end
+        
+        for _, p in pairs(rainbowParts) do
+            if p and p.Parent then
+                p.Color = Color3.fromHSV(h, 1, 1)
+                p.Material = Enum.Material.Neon
+            end
+        end
+    end)
+    
+    print("Rainbow Base ativado!")
+end
+
+local function StopRainbowBase()
+    if rainbowConnection then
+        rainbowConnection:Disconnect()
+        rainbowConnection = nil
+    end
+    rainbowParts = {}
+    print("Rainbow Base desativado!")
+end
+
+-- ==================== LINE BASE FUNCIONAMENTO ====================
+local linePart = nil
+local lineConnection = nil
+local baseHitbox = nil
+
+local function GetBaseHitbox()
+    local plots = Workspace:FindFirstChild("Plots")
+    if not plots then return end
+    
+    for _, plot in pairs(plots:GetChildren()) do
+        local sign = plot:FindFirstChild("PlotSign")
+        if sign then
+            local yourbase = sign:FindFirstChild("YourBase")
+            if yourbase and yourbase.Enabled then
+                local h = plot:FindFirstChild("DeliveryHitbox")
+                if h then
+                    return h
+                end
+            end
+        end
+    end
+end
+
+local function CreateLinePart()
+    if linePart then
+        linePart:Destroy()
+    end
+    
+    linePart = Instance.new("Part")
+    linePart.Name = "BaseLine"
+    linePart.Anchored = true
+    linePart.CanCollide = false
+    linePart.Color = Color3.fromRGB(138, 43, 226)
+    linePart.Material = Enum.Material.Neon
+    linePart.Size = Vector3.new(0.2, 0.2, 1)
+    linePart.Parent = Workspace
+end
+
+local function UpdateLineBase()
+    lineConnection = RunService.Heartbeat:Connect(function()
+        if not lineBaseActive then return end
+        
+        local char = LocalPlayer.Character
+        if not char then return end
+        
+        local hrp = char:FindFirstChild("HumanoidRootPart")
+        if not hrp or not baseHitbox or not linePart then return end
+        
+        local start = hrp.Position
+        local endpos = baseHitbox.Position
+        local dist = (start - endpos).Magnitude
+        
+        linePart.Size = Vector3.new(0.2, 0.2, dist)
+        linePart.CFrame = CFrame.new(start:Lerp(endpos, 0.5), endpos)
+    end)
+end
+
+local function StartLineBase()
+    task.wait(0.5)
+    baseHitbox = GetBaseHitbox()
+    
+    if baseHitbox then
+        CreateLinePart()
+        UpdateLineBase()
+        print("Line Base ativada!")
+    else
+        warn("Base não encontrada para Line Base")
+        lineBaseActive = false
+        lineBaseBtn.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+    end
+end
+
+local function StopLineBase()
+    if lineConnection then
+        lineConnection:Disconnect()
+        lineConnection = nil
+    end
+    
+    if linePart then
+        linePart:Destroy()
+        linePart = nil
+    end
+    
+    baseHitbox = nil
+    print("Line Base desativada!")
+end
+
+-- ==================== LASER CAP FUNCIONAMENTO ====================
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local antiPickupConnection = nil
+
+local function getLaserCape()
+    local character = LocalPlayer.Character
+    if not character then return nil end
+    
+    local backpack = LocalPlayer:FindFirstChild("Backpack")
+    local laserCape = nil
+    
+    if backpack then
+        for _, tool in pairs(backpack:GetChildren()) do
+            if tool:IsA("Tool") and (string.find(tool.Name:lower(), "laser") or string.find(tool.Name:lower(), "cape")) then
+                laserCape = tool
+                break
+            end
+        end
+    end
+    
+    if not laserCape then
+        for _, tool in pairs(character:GetChildren()) do
+            if tool:IsA("Tool") and (string.find(tool.Name:lower(), "laser") or string.find(tool.Name:lower(), "cape")) then
+                laserCape = tool
+                break
+            end
+        end
+    end
+    
+    return laserCape
+end
+
+local function equipLaserCape()
+    local laserCape = getLaserCape()
+    if laserCape and laserCape.Parent == LocalPlayer.Backpack then
+        local humanoid = LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+        if humanoid then
+            humanoid:EquipTool(laserCape)
+        end
+    end
+    return laserCape
+end
+
+local function startAntiPickup()
+    if antiPickupConnection then return end
+    
+    antiPickupConnection = RunService.Heartbeat:Connect(function()
+        if not laserCapActive then return end
+        
+        local character = LocalPlayer.Character
+        if not character then return end
+        
+        for _, tool in pairs(character:GetChildren()) do
+            if tool:IsA("Tool") then
+                local toolName = tool.Name:lower()
+                if string.find(toolName, "brainrot") or string.find(toolName, "quantum") then
+                    tool.Parent = Workspace
+                    print("🔫 Brainrot/Quantum detectado e removido!")
+                    task.wait(0.1)
+                    equipLaserCape()
+                end
+            end
+        end
+        
+        local laserCape = getLaserCape()
+        if laserCape and laserCape.Parent == LocalPlayer.Backpack then
+            equipLaserCape()
+        end
+    end)
+end
+
+local function stopAntiPickup()
+    if antiPickupConnection then
+        antiPickupConnection:Disconnect()
+        antiPickupConnection = nil
+    end
+end
+
+local function getBestTarget()
+    local character = LocalPlayer.Character
+    if not character then return nil, math.huge end
+    
+    local myHead = character:FindFirstChild("Head")
+    local myRoot = character:FindFirstChild("HumanoidRootPart")
+    if not myHead or not myRoot then return nil, math.huge end
+    
+    local bestTarget = nil
+    local bestScore = math.huge
+    local camera = Workspace.CurrentCamera
+    
+    for _, targetPlayer in pairs(Players:GetPlayers()) do
+        if targetPlayer ~= LocalPlayer and targetPlayer.Character then
+            local targetCharacter = targetPlayer.Character
+            local humanoid = targetCharacter:FindFirstChildOfClass("Humanoid")
+            local head = targetCharacter:FindFirstChild("Head")
+            local root = targetCharacter:FindFirstChild("HumanoidRootPart")
+            
+            if humanoid and humanoid.Health > 0 and head and root then
+                local distance = (root.Position - myRoot.Position).Magnitude
+                if distance > 150 then continue end
+                
+                local screenPoint = camera:WorldToViewportPoint(head.Position)
+                local onScreen = screenPoint.Z > 0 and screenPoint.X > 0 and screenPoint.X < camera.ViewportSize.X and screenPoint.Y > 0 and screenPoint.Y < camera.ViewportSize.Y
+                
+                local score = distance
+                if onScreen then score = score * 0.3 end
+                
+                local rayOrigin = myHead.Position
+                local rayDirection = (head.Position - rayOrigin).Unit * 150
+                local rayParams = RaycastParams.new()
+                rayParams.FilterDescendantsInstances = {character, targetCharacter}
+                rayParams.FilterType = Enum.RaycastFilterType.Exclude
+                local rayResult = Workspace:Raycast(rayOrigin, rayDirection, rayParams)
+                
+                if not rayResult or rayResult.Instance:IsDescendantOf(targetCharacter) then
+                    score = score * 0.2
+                end
+                
+                if score < bestScore then
+                    bestScore = score
+                    bestTarget = targetPlayer
+                end
+            end
+        end
+    end
+    
+    return bestTarget, bestScore
+end
+
+local function shootWithLaserCape()
+    local success, error = pcall(function()
+        local Net = require(ReplicatedStorage:WaitForChild("Packages").Net)
+        local character = LocalPlayer.Character
+        if not character then return false end
+        
+        local laserCape = getLaserCape()
+        if not laserCape then return false end
+        
+        if laserCape.Parent == LocalPlayer.Backpack then
+            equipLaserCape()
+            task.wait(0.2)
+        end
+        
+        local targetPlayer, score = getBestTarget()
+        
+        if targetPlayer then
+            local targetCharacter = targetPlayer.Character
+            local head = targetCharacter:FindFirstChild("Head")
+            
+            if head then
+                local targetPos = head.Position
+                local root = targetCharacter:FindFirstChild("HumanoidRootPart")
+                if root then
+                    local targetVelocity = root.AssemblyLinearVelocity
+                    local distance = (targetPos - character.HumanoidRootPart.Position).Magnitude
+                    local travelTime = distance / 300
+                    targetPos = targetPos + (targetVelocity * travelTime * 1.5)
+                end
+                
+                Net:RemoteEvent("UseItem"):FireServer(targetPos, head)
+                print("🔫 Atirando em: " .. targetPlayer.Name)
+            end
+        end
+    end)
+    
+    if not success then
+        warn("Erro no Laser Cape: " .. tostring(error))
+    end
+end
+
+local laserCapLoop = nil
+
+local function StartLaserCap()
+    startAntiPickup()
+    
+    if laserCapLoop then
+        laserCapLoop:Disconnect()
+    end
+    
+    laserCapLoop = RunService.Heartbeat:Connect(function()
+        if not laserCapActive then return end
+        shootWithLaserCape()
+    end)
+    
+    print("🔫 Laser Cap ativado!")
+end
+
+local function StopLaserCap()
+    stopAntiPickup()
+    
+    if laserCapLoop then
+        laserCapLoop:Disconnect()
+        laserCapLoop = nil
+    end
+    
+    print("🔫 Laser Cap desativado!")
+end
+
+-- ==================== ANTI-TURRET FUNCIONAMENTO ====================
+local autoSentry = false
+local playerSentries = {}
+local VirtualInputManager = game:GetService("VirtualInputManager")
+
+local function findPlayerBase()
+    local char = LocalPlayer.Character
+    if not char then return nil end
+    
+    for _, obj in ipairs(Workspace:GetDescendants()) do
+        if obj.Name == "Plots" then
+            for _, plot in ipairs(obj:GetChildren()) do
+                if plot:FindFirstChild("Owner") and plot.Owner.Value == LocalPlayer then
+                    return plot
+                end
+            end
+        end
+    end
+    return nil
+end
+
+local function isPlayerSentry(sentryObj)
+    if playerSentries[sentryObj] then
+        return true
+    end
+    
+    local char = LocalPlayer.Character
+    if not char then return false end
+    
+    local hrp = char:FindFirstChild("HumanoidRootPart")
+    if not hrp then return false end
+    
+    local sentryPart = sentryObj:IsA("BasePart") and sentryObj or sentryObj:FindFirstChildWhichIsA("BasePart")
+    if not sentryPart then return false end
+    
+    local playerBase = findPlayerBase()
+    if not playerBase then return false end
+    
+    local function isInPlayerBase(obj)
+        local current = obj
+        local depth = 0
+        while current and current ~= Workspace and depth < 15 do
+            if current == playerBase then
+                return true
+            end
+            current = current.Parent
+            depth = depth + 1
+        end
+        return false
+    end
+    
+    if isInPlayerBase(sentryObj) then
+        playerSentries[sentryObj] = true
+        return true
+    end
+    
+    return false
+end
+
+local function DoClick(tool)
+    if tool and tool:FindFirstChild("Handle") then
+        pcall(function()
+            tool:Activate()
+        end)
+    else
+        VirtualInputManager:SendMouseButtonEvent(500, 500, 0, true, game, 0)
+        task.wait(0.05)
+        VirtualInputManager:SendMouseButtonEvent(500, 500, 0, false, game, 0)
+    end
+end
+
+local function AttackSentry(part)
+    local char = LocalPlayer.Character
+    local hrp = char and char:FindFirstChild("HumanoidRootPart")
+    if not hrp or not part then return end
+    
+    local humanoid = char and char:FindFirstChildOfClass("Humanoid")
+    if not humanoid then return end
+    
+    local originalTool = humanoid:FindFirstChildOfClass("Tool")
+    local bat = originalTool or LocalPlayer.Backpack:FindFirstChild("Bat") or LocalPlayer.Backpack:FindFirstChild("bat")
+    
+    if bat then
+        if originalTool ~= bat then
+            pcall(function()
+                humanoid:EquipTool(bat)
+            end)
+            task.wait(0.2)
+        end
+        
+        task.spawn(function()
+            while autoSentry and part.Parent do
+                pcall(function()
+                    part.CFrame = hrp.CFrame * CFrame.new(0, 0, -3)
+                end)
+                DoClick(bat)
+                task.wait(0.07)
+            end
+            
+            pcall(function()
+                if autoSentry == false then
+                    return
+                end
+                if originalTool and originalTool.Parent then
+                    humanoid:EquipTool(originalTool)
+                else
+                    humanoid:UnequipTools()
+                end
+            end)
+        end)
+    end
+end
+
+local function StartAntiTurret()
+    autoSentry = true
+    playerSentries = {}
+    
+    task.spawn(function()
+        while autoSentry do
+            for _, obj in ipairs(Workspace:GetChildren()) do
+                if obj.Name:lower():find("sentry_") then
+                    if not isPlayerSentry(obj) then
+                        local part = obj:IsA("BasePart") and obj or obj:FindFirstChildWhichIsA("BasePart")
+                        if part then
+                            AttackSentry(part)
+                        end
+                    end
+                end
+            end
+            task.wait(0.4)
+        end
+    end)
+    
+    print("🛡️ Anti-Turret ativado!")
+end
+
+local function StopAntiTurret()
+    autoSentry = false
+    playerSentries = {}
+    print("🛡️ Anti-Turret desativado!")
+end
+
+-- ==================== X-RAY FUNCIONAMENTO ====================
+local storedTransparency = {}
+
+local function enableXray()
+    for _, obj in ipairs(Workspace:GetDescendants()) do
+        if obj:IsA("BasePart") and obj.Name == "structure base home" then
+            storedTransparency[obj] = obj.Transparency
+            obj.Transparency = 0.8
+        end
+    end
+    print("👁️ X-ray ativado!")
+end
+
+local function disableXray()
+    for obj, oldT in pairs(storedTransparency) do
+        if obj then 
+            obj.Transparency = oldT 
+        end
+    end
+    storedTransparency = {}
+    print("👁️ X-ray desativado!")
+end
+
+-- ==================== ANTI-BEE FUNCIONAMENTO ====================
+local antiBeeConnection = nil
+local defaultFOV = 70
+local blurEffects = {}
+local lastBlurCheck = 0
+local BLUR_CHECK_INTERVAL = 1
+
+local function findAllBlurEffects()
+    local effects = {}
+    for _, obj in ipairs(game:GetDescendants()) do
+        if obj:IsA("BlurEffect") then
+            table.insert(effects, obj)
+        end
+    end
+    return effects
+end
+
+local function setupAntiBee()
+    local camera = Workspace.CurrentCamera
+    if not camera then return end
+    
+    defaultFOV = camera.FieldOfView
+    blurEffects = findAllBlurEffects()
+    
+    for _, blur in ipairs(blurEffects) do
+        if blur and blur.Parent then
+            blur.Enabled = false
+        end
+    end
+    
+    antiBeeConnection = RunService.Heartbeat:Connect(function()
+        if not antiBeeActive then return end
+        
+        local now = tick()
+        
+        if camera.FieldOfView ~= defaultFOV then
+            camera.FieldOfView = defaultFOV
+        end
+        
+        for i = #blurEffects, 1, -1 do
+            local blur = blurEffects[i]
+            if blur and blur.Parent then
+                if blur.Enabled then
+                    blur.Enabled = false
+                end
+            else
+                table.remove(blurEffects, i)
+            end
+        end
+        
+        if now - lastBlurCheck >= BLUR_CHECK_INTERVAL then
+            lastBlurCheck = now
+            local checkLocations = {
+                game:GetService("Lighting"),
+                camera,
+                LocalPlayer:FindFirstChild("PlayerGui")
+            }
+            
+            for _, location in ipairs(checkLocations) do
+                if location then
+                    for _, obj in ipairs(location:GetDescendants()) do
+                        if obj:IsA("BlurEffect") and not table.find(blurEffects, obj) then
+                            table.insert(blurEffects, obj)
+                            obj.Enabled = false
+                        end
+                    end
+                end
+            end
+        end
+    end)
+    
+    print("🐝 Anti-Bee ativado!")
+end
+
+local function stopAntiBee()
+    if antiBeeConnection then
+        antiBeeConnection:Disconnect()
+        antiBeeConnection = nil
+    end
+    
+    blurEffects = {}
+    lastBlurCheck = 0
+    print("🐝 Anti-Bee desativado!")
+end
+
+-- ==================== SPEED BOOST FUNCIONAMENTO ====================
+local speedConn = nil
+local baseSpeed = 27
+
+local function GetCharacter()
+    local Char = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+    local HRP = Char:WaitForChild("HumanoidRootPart")
+    local Hum = Char:FindFirstChildOfClass("Humanoid")
+    return Char, HRP, Hum
+end
+
+local function getMovementInput()
+    local Char, HRP, Hum = GetCharacter()
+    if not Char or not HRP or not Hum then return Vector3.new(0, 0, 0) end
+    
+    local moveVector = Hum.MoveDirection
+    if moveVector.Magnitude > 0.1 then
+        return Vector3.new(moveVector.X, 0, moveVector.Z).Unit
+    end
+    return Vector3.new(0, 0, 0)
+end
+
+local function startSpeedControl()
+    if speedConn then return end
+    
+    speedConn = RunService.Heartbeat:Connect(function()
+        if not speedBoostActive then return end
+        
+        local Char, HRP, Hum = GetCharacter()
+        if not Char or not HRP or not Hum then return end
+        
+        local inputDirection = getMovementInput()
+        if inputDirection.Magnitude > 0 then
+            HRP.AssemblyLinearVelocity = Vector3.new(
+                inputDirection.X * baseSpeed,
+                HRP.AssemblyLinearVelocity.Y,
+                inputDirection.Z * baseSpeed
+            )
+        else
+            HRP.AssemblyLinearVelocity = Vector3.new(0, HRP.AssemblyLinearVelocity.Y, 0)
+        end
+    end)
+    
+    print("⚡ Speed Boost ativado!")
+end
+
+local function stopSpeedControl()
+    if speedConn then
+        speedConn:Disconnect()
+        speedConn = nil
+    end
+    print("⚡ Speed Boost desativado!")
+end
+
+-- ==================== AUTO-KICK FUNCIONAMENTO ====================
+local autoKickConnection = nil
+
+local function checkForSteal()
+    if not autoKickActive then return end
+    
+    for _, gui in pairs(LocalPlayer.PlayerGui:GetDescendants()) do
+        if gui:IsA("TextLabel") or gui:IsA("TextButton") or gui:IsA("TextBox") then
+            if gui.Text:find("You stole") then
+                LocalPlayer:Kick("You kicked by N7GHTSPORT")
+                return
+            end
+        end
+    end
+end
+
+local function StartAutoKick()
+    if autoKickConnection then
+        autoKickConnection:Disconnect()
+    end
+    
+    autoKickConnection = RunService.RenderStepped:Connect(checkForSteal)
+    print("🚪 Auto-Kick ativado!")
+end
+
+local function StopAutoKick()
+    if autoKickConnection then
+        autoKickConnection:Disconnect()
+        autoKickConnection = nil
+    end
+    print("🚪 Auto-Kick desativado!")
+end
+
+Players.PlayerRemoving:Connect(function(player)
+    if ESPs[player] then
+        ESPs[player]:Destroy()
+        ESPs[player] = nil
+    end
+end)
+
+-- ==================== ESP BEST FUNCIONAMENTO ====================
+local ESP_FONT_NAME = Enum.Font.SourceSansBold
+local ESP_BLUE = Color3.fromRGB(0, 150, 255) -- Azul
+local ESP_BLACK = Color3.fromRGB(0, 0, 0)
+
+local function parseMoneyPerSec(text)
+    if not text then return 0 end
+    local mult = 1
+    local numberStr = text:match('[%d%.]+')
+    if not numberStr then return 0 end
+    if text:find('K') then
+        mult = 1000
+    elseif text:find('M') then
+        mult = 1000000
+    elseif text:find('B') then
+        mult = 1000000000
+    elseif text:find('T') then
+        mult = 1000000000000
+    elseif text:find('Q') then
+        mult = 1000000000000000
+    end
+    local number = tonumber(numberStr)
+    return number and number * mult or 0
+end
+
+local function clearAllBestESP()
+    local plotsFolder = Workspace:FindFirstChild('Plots')
+    if not plotsFolder then return end
+    for _, plot in ipairs(plotsFolder:GetChildren()) do
+        for _, inst in ipairs(plot:GetDescendants()) do
+            if inst:IsA('BillboardGui') and inst.Name == 'Best_ESP' then
+                pcall(function() inst:Destroy() end)
+            end
+        end
+    end
+end
+
+local function updateBestESP()
+    local plotsFolder = Workspace:FindFirstChild('Plots')
+    if not plotsFolder then
+        clearAllBestESP()
+        return
+    end
+
+    if not espBestActive then
+        clearAllBestESP()
+        return
+    end
+
+    local myPlotName
+    for _, plot in ipairs(plotsFolder:GetChildren()) do
+        local plotSign = plot:FindFirstChild('PlotSign')
+        if plotSign and plotSign:FindFirstChild('YourBase') and plotSign.YourBase.Enabled then
+            myPlotName = plot.Name
+            break
+        end
+    end
+
+    local bestPetInfo
+    for _, plot in ipairs(plotsFolder:GetChildren()) do
+        if plot.Name ~= myPlotName then
+            for _, desc in ipairs(plot:GetDescendants()) do
+                if desc:IsA('TextLabel') and desc.Name == 'Rarity' and desc.Parent and desc.Parent:FindFirstChild('DisplayName') then
+                    local parentModel = desc.Parent.Parent
+                    local displayName = desc.Parent.DisplayName.Text
+                    
+                    local genLabel = desc.Parent:FindFirstChild('Generation')
+                    if genLabel and genLabel:IsA('TextLabel') then
+                        local mps = parseMoneyPerSec(genLabel.Text)
+                        if not bestPetInfo or mps > bestPetInfo.mps then
+                            bestPetInfo = {
+                                petName = displayName,
+                                genText = genLabel.Text,
+                                mps = mps,
+                                model = parentModel,
+                            }
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    -- Limpar todos os Best_ESP antigos
+    for _, plot in ipairs(plotsFolder:GetChildren()) do
+        for _, inst in ipairs(plot:GetDescendants()) do
+            if inst:IsA('BillboardGui') and inst.Name == 'Best_ESP' then
+                pcall(function() inst:Destroy() end)
+            end
+        end
+    end
+
+    -- Criar novo Best_ESP para o melhor pet
+    if bestPetInfo and bestPetInfo.mps > 0 and bestPetInfo.model then
+        local billboard = Instance.new('BillboardGui')
+        billboard.Name = 'Best_ESP'
+        billboard.Size = UDim2.new(0, 303, 0, 75)
+        billboard.StudsOffset = Vector3.new(0, 4.84, 0)
+        billboard.AlwaysOnTop = true
+        billboard.Parent = bestPetInfo.model
+
+        local nameLabel = Instance.new('TextLabel')
+        nameLabel.Size = UDim2.new(1, 0, 0, 35)
+        nameLabel.Position = UDim2.new(0, 0, 0, 0)
+        nameLabel.BackgroundTransparency = 1
+        nameLabel.Text = bestPetInfo.petName
+        nameLabel.TextColor3 = ESP_BLUE
+        nameLabel.Font = ESP_FONT_NAME
+        nameLabel.TextSize = 28
+        nameLabel.TextStrokeTransparency = 0.07
+        nameLabel.TextStrokeColor3 = ESP_BLACK
+        nameLabel.Parent = billboard
+
+        local moneyLabel = Instance.new('TextLabel')
+        moneyLabel.Size = UDim2.new(1, 0, 0, 22)
+        moneyLabel.Position = UDim2.new(0, 0, 0, 35)
+        moneyLabel.BackgroundTransparency = 1
+        moneyLabel.Text = bestPetInfo.genText
+        moneyLabel.TextColor3 = ESP_BLUE
+        moneyLabel.Font = ESP_FONT_NAME
+        moneyLabel.TextSize = 25
+        moneyLabel.TextStrokeTransparency = 0.17
+        moneyLabel.TextStrokeColor3 = ESP_BLACK
+        moneyLabel.Parent = billboard
+    end
+end
+
+-- Loop de atualização ESP Best
+task.spawn(function()
+    while true do
+        task.wait(1.5)
+        if espBestActive then
+            pcall(updateBestESP)
+        end
+    end
+end)
+
+-- Toggle functions
+local function toggleESPBase()
+    espBaseActive = not espBaseActive
+    espBaseBtn.BackgroundColor3 = espBaseActive and Color3.fromRGB(0, 200, 100) or Color3.fromRGB(0, 80, 160)
+    
+    if espBaseActive then
+        iniciarESPBase()
+    else
+        stopESPBase()
+    end
+end
+
+local function toggleESPPlayer()
+    espPlayerActive = not espPlayerActive
+    espPlayerBtn.BackgroundColor3 = espPlayerActive and Color3.fromRGB(0, 200, 100) or Color3.fromRGB(0, 80, 160)
+    
+    if espPlayerActive then
+        iniciarESPPlayer()
+    else
+        stopESPPlayer()
+    end
+end
+
+local function toggleESPBest()
+    espBestActive = not espBestActive
+    espBestBtn.BackgroundColor3 = espBestActive and Color3.fromRGB(0, 200, 100) or Color3.fromRGB(0, 80, 160)
+    
+    if espBestActive then
+        pcall(updateBestESP)
+    else
+        clearAllBestESP()
+    end
+end
+
+local function toggleRainbowBase()
+    rainbowBaseActive = not rainbowBaseActive
+    rainbowBaseBtn.BackgroundColor3 = rainbowBaseActive and Color3.fromRGB(0, 200, 100) or Color3.fromRGB(0, 80, 160)
+    
+    if rainbowBaseActive then
+        task.wait(0.5)
+        StartRainbowBase()
+    else
+        StopRainbowBase()
+    end
+end
+
+local function toggleLineBase()
+    lineBaseActive = not lineBaseActive
+    lineBaseBtn.BackgroundColor3 = lineBaseActive and Color3.fromRGB(0, 200, 100) or Color3.fromRGB(0, 80, 160)
+    
+    if lineBaseActive then
+        StartLineBase()
+    else
+        StopLineBase()
+    end
+end
+
+local function toggleLaserCap()
+    laserCapActive = not laserCapActive
+    laserCapBtn.BackgroundColor3 = laserCapActive and Color3.fromRGB(0, 200, 100) or Color3.fromRGB(0, 80, 160)
+    
+    if laserCapActive then
+        StartLaserCap()
+    else
+        StopLaserCap()
+    end
+end
+
+local function toggleAntiTurret()
+    antiTurretActive = not antiTurretActive
+    antiTurretBtn.BackgroundColor3 = antiTurretActive and Color3.fromRGB(0, 200, 100) or Color3.fromRGB(0, 80, 160)
+    
+    if antiTurretActive then
+        StartAntiTurret()
+    else
+        StopAntiTurret()
+    end
+end
+
+local function toggleXray()
+    xrayActive = not xrayActive
+    xrayBtn.BackgroundColor3 = xrayActive and Color3.fromRGB(0, 200, 100) or Color3.fromRGB(0, 80, 160)
+    
+    if xrayActive then
+        enableXray()
+    else
+        disableXray()
+    end
+end
+
+local function toggleAntiBee()
+    antiBeeActive = not antiBeeActive
+    antiBeeBtn.BackgroundColor3 = antiBeeActive and Color3.fromRGB(0, 200, 100) or Color3.fromRGB(0, 80, 160)
+    
+    if antiBeeActive then
+        setupAntiBee()
+    else
+        stopAntiBee()
+    end
+end
+
+local function toggleSpeedBoost()
+    speedBoostActive = not speedBoostActive
+    speedBoostBtn.BackgroundColor3 = speedBoostActive and Color3.fromRGB(0, 200, 100) or Color3.fromRGB(0, 80, 160)
+    
+    if speedBoostActive then
+        startSpeedControl()
+    else
+        stopSpeedControl()
+    end
+end
+
+local function toggleAutoKick()
+    autoKickActive = not autoKickActive
+    autoKickBtn.BackgroundColor3 = autoKickActive and Color3.fromRGB(0, 200, 100) or Color3.fromRGB(0, 80, 160)
+    
+    if autoKickActive then
+        StartAutoKick()
+    else
+        StopAutoKick()
+    end
+end
+
+local function createStealerMenu()
+    stealerFrame = Instance.new("Frame")
+    stealerFrame.Size = UDim2.new(0, 170, 0, 130)
+    stealerFrame.Position = UDim2.new(1, -180, 0, 10)
+    stealerFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    stealerFrame.BackgroundTransparency = 0.2
+    stealerFrame.BorderSizePixel = 0
+    stealerFrame.Active = true
+    stealerFrame.Draggable = true
+    stealerFrame.Visible = true
+    stealerFrame.Parent = screenGui
+    
+    local stealerCorner = Instance.new("UICorner")
+    stealerCorner.CornerRadius = UDim.new(0, 10)
+    stealerCorner.Parent = stealerFrame
+    
+    local stealerStroke = Instance.new("UIStroke")
+    stealerStroke.Color = Color3.fromRGB(0, 60, 120)
+    stealerStroke.Thickness = 2
+    stealerStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+    stealerStroke.Parent = stealerFrame
+
+    local stealerTitle = Instance.new("TextLabel")
+    stealerTitle.Size = UDim2.new(1, 0, 0, 22)
+    stealerTitle.BackgroundTransparency = 1
+    stealerTitle.Text = "Stealer Menu"
+    stealerTitle.Font = Enum.Font.Arcade
+    stealerTitle.TextSize = 11
+    stealerTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+    stealerTitle.Parent = stealerFrame
+
+    local stealerLayout = Instance.new("UIListLayout")
+    stealerLayout.Padding = UDim.new(0, 3)
+    stealerLayout.FillDirection = Enum.FillDirection.Vertical
+    stealerLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+    stealerLayout.VerticalAlignment = Enum.VerticalAlignment.Top
+    stealerLayout.SortOrder = Enum.SortOrder.LayoutOrder
+    stealerLayout.Parent = stealerFrame
+
+    local function createButtonWithToggle(nomeInicial)
+        local container = Instance.new("Frame")
+        container.Size = UDim2.new(0, 150, 0, 24)
+        container.BackgroundTransparency = 1
+        container.Parent = stealerFrame
+        
+        local button = Instance.new("TextButton")
+        button.Size = UDim2.new(0, 115, 0, 24)
+        button.Position = UDim2.new(0, 0, 0, 0)
+        button.Text = nomeInicial
+        button.Font = Enum.Font.Arcade
+        button.TextSize = 7
+        button.TextColor3 = Color3.fromRGB(255, 255, 255)
+        button.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+        button.AutoButtonColor = false
+        button.Parent = container
+        
+        local buttonCorner = Instance.new("UICorner")
+        buttonCorner.CornerRadius = UDim.new(0, 6)
+        buttonCorner.Parent = button
+        
+        local toggleIcon = Instance.new("TextButton")
+        toggleIcon.Size = UDim2.new(0, 30, 0, 24)
+        toggleIcon.Position = UDim2.new(0, 120, 0, 0)
+        toggleIcon.Text = "⇄"
+        toggleIcon.Font = Enum.Font.SourceSansBold
+        toggleIcon.TextSize = 15
+        toggleIcon.TextColor3 = Color3.fromRGB(255, 255, 255)
+        toggleIcon.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+        toggleIcon.AutoButtonColor = false
+        toggleIcon.Parent = container
+        
+        local iconCorner = Instance.new("UICorner")
+        iconCorner.CornerRadius = UDim.new(0, 6)
+        iconCorner.Parent = toggleIcon
+        
+        local iconStroke = Instance.new("UIStroke")
+        iconStroke.Color = Color3.fromRGB(60, 60, 60)
+        iconStroke.Thickness = 1.5
+        iconStroke.Parent = toggleIcon
+        
+        toggleIcon.MouseEnter:Connect(function()
+            toggleIcon.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+            iconStroke.Color = Color3.fromRGB(100, 100, 100)
+        end)
+        
+        toggleIcon.MouseLeave:Connect(function()
+            toggleIcon.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+            iconStroke.Color = Color3.fromRGB(60, 60, 60)
+        end)
+        
+        toggleIcon.MouseButton1Down:Connect(function()
+            toggleIcon.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+        end)
+        
+        toggleIcon.MouseButton1Up:Connect(function()
+            toggleIcon.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+        end)
+        
+        return container, button, toggleIcon
+    end
+
+    local function createStealerButton(nome)
+        local button = Instance.new("TextButton")
+        button.Size = UDim2.new(0, 150, 0, 24)
+        button.Text = nome
+        button.Font = Enum.Font.Arcade
+        button.TextSize = 8
+        button.TextColor3 = Color3.fromRGB(255, 255, 255)
+        button.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+        button.AutoButtonColor = false
+        
+        local corner = Instance.new("UICorner")
+        corner.CornerRadius = UDim.new(0, 6)
+        corner.Parent = button
+        button.Parent = stealerFrame
+        
+        return button
+    end
+
+    local desyncBtn = createStealerButton("Desync V3")
+    local infJumpBtn = createStealerButton("INF-JUMP")
+    local stealFlorrBtn = createStealerButton("Steal a Florr")
+    local gotoBestContainer, gotoBestBtn, gotoBestToggle = createButtonWithToggle("Go to the Best")
+    local flyBtn = createStealerButton("Fly V2")
+    
+    -- Botão Auto Steal
+    autoStealBtn = createStealerButton("Auto Steal")
+    autoStealBtn.MouseButton1Click:Connect(toggleAutoSteal)
+
+local desyncActive = false
+    local infJumpActive = false
+    local stealFlorrActive = false
+    local gotoBestActive = false
+    local gotoBestMode = "go"
+    local flyActive = false
+
+    -- ==================== DESYNC V3 FUNCIONAMENTO ====================
+    local function DesyncV3Start()
+        local flags = {
+            {"GameNetPVHeaderRotationalVelocityZeroCutoffExponent", "-5000"},
+            {"LargeReplicatorWrite5", "true"},
+            {"LargeReplicatorEnabled9", "true"},
+            {"AngularVelociryLimit", "360"},
+            {"TimestepArbiterVelocityCriteriaThresholdTwoDt", "2147483646"},
+            {"S2PhysicsSenderRate", "15000"},
+            {"DisableDPIScale", "true"},
+            {"MaxDataPacketPerSend", "2147483647"},
+            {"ServerMaxBandwith", "52"},
+            {"PhysicsSenderMaxBandwidthBps", "20000"},
+            {"MaxTimestepMultiplierBuoyancy", "2147483647"},
+            {"SimOwnedNOUCountThresholdMillionth", "2147483647"},
+            {"MaxMissedWorldStepsRemembered", "-2147483648"},
+            {"CheckPVDifferencesForInterpolationMinVelThresholdStudsPerSecHundredth", "1"},
+            {"StreamJobNOUVolumeLengthCap", "2147483647"},
+            {"DebugSendDistInSteps", "-2147483648"},
+            {"MaxTimestepMultiplierAcceleration", "2147483647"},
+            {"LargeReplicatorRead5", "true"},
+            {"SimExplicitlyCappedTimestepMultiplier", "2147483646"},
+            {"GameNetDontSendRedundantNumTimes", "1"},
+            {"CheckPVLinearVelocityIntegrateVsDeltaPositionThresholdPercent", "1"},
+            {"CheckPVCachedRotVelThresholdPercent", "10"},
+            {"LargeReplicatorSerializeRead3", "true"},
+            {"ReplicationFocusNouExtentsSizeCutoffForPauseStuds", "2147483647"},
+            {"NextGenReplicatorEnabledWrite4", "true"},
+            {"CheckPVDifferencesForInterpolationMinRotVelThresholdRadsPerSecHundredth", "1"},
+            {"GameNetDontSendRedundantDeltaPositionMillionth", "1"},
+            {"InterpolationFrameVelocityThresholdMillionth", "5"},
+            {"StreamJobNOUVolumeCap", "2147483647"},
+            {"InterpolationFrameRotVelocityThresholdMillionth", "5"},
+            {"WorldStepMax", "30"},
+            {"TimestepArbiterHumanoidLinearVelThreshold", "1"},
+            {"InterpolationFramePositionThresholdMillionth", "5"},
+            {"TimestepArbiterHumanoidTurningVelThreshold", "1"},
+            {"MaxTimestepMultiplierContstraint", "2147483647"},
+            {"GameNetPVHeaderLinearVelocityZeroCutoffExponent", "-5000"},
+            {"CheckPVCachedVelThresholdPercent", "10"},
+            {"TimestepArbiterOmegaThou", "1073741823"},
+            {"MaxAcceptableUpdateDelay", "1"},
+            {"LargeReplicatorSerializeWrite4", "true"},
+        }
+        
+        for _, data in ipairs(flags) do
+            pcall(function()
+                setfflag(data[1], data[2])
+            end)
+        end
+        
+        local char = LocalPlayer.Character
+        if not char then return end
+        
+        local humanoid = char:FindFirstChildWhichIsA("Humanoid")
+        if humanoid then
+            humanoid:ChangeState(Enum.HumanoidStateType.Dead)
+        end
+        
+        char:ClearAllChildren()
+        local fakeModel = Instance.new("Model", Workspace)
+        LocalPlayer.Character = fakeModel
+        task.wait()
+        LocalPlayer.Character = char
+        fakeModel:Destroy()
+        
+        print("🔄 Desync V3 ativado!")
+    end
+
+    -- ==================== INF-JUMP FUNCIONAMENTO ====================
+    local floatForce = nil
+    local hrp = nil
+    local jumpConnection = nil
+    
+    local function setupInfJumpCharacter(char)
+        hrp = char:WaitForChild("HumanoidRootPart")
+        
+        if infJumpActive and hrp and not floatForce then
+            local attach = Instance.new("Attachment", hrp)
+            floatForce = Instance.new("VectorForce")
+            floatForce.Attachment0 = attach
+            floatForce.RelativeTo = Enum.ActuatorRelativeTo.World
+            floatForce.Force = Vector3.new(0, Workspace.Gravity * hrp.AssemblyMass * 0.8, 0)
+            floatForce.Parent = hrp
+        end
+    end
+    
+    local function StartInfJump()
+        if hrp and not floatForce then
+            local attach = Instance.new("Attachment", hrp)
+            floatForce = Instance.new("VectorForce")
+            floatForce.Attachment0 = attach
+            floatForce.RelativeTo = Enum.ActuatorRelativeTo.World
+            floatForce.Force = Vector3.new(0, Workspace.Gravity * hrp.AssemblyMass * 0.8, 0)
+            floatForce.Parent = hrp
+        end
+        
+        if not jumpConnection then
+            jumpConnection = UserInputService.JumpRequest:Connect(function()
+                if hrp and infJumpActive then
+                    local vel = hrp.AssemblyLinearVelocity
+                    hrp.AssemblyLinearVelocity = Vector3.new(vel.X, 40, vel.Z)
+                end
+            end)
+        end
+        
+        print("🦘 INF-JUMP ativado!")
+    end
+    
+    local function StopInfJump()
+        if floatForce then
+            floatForce:Destroy()
+            floatForce = nil
+        end
+        
+        if jumpConnection then
+            jumpConnection:Disconnect()
+            jumpConnection = nil
+        end
+        
+        print("🦘 INF-JUMP desativado!")
+    end
+    
+    -- Conectar ao character spawn
+    LocalPlayer.CharacterAdded:Connect(function(char)
+        if infJumpActive then
+            task.wait(0.5)
+            setupInfJumpCharacter(char)
+        end
+    end)
+    
+    -- Setup inicial se o character já existir
+    if LocalPlayer.Character then
+        hrp = LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+    end
+
+    -- ==================== STEAL A FLORR FUNCIONAMENTO ====================
+    local riseSpeed = 8
+    local isRising = false
+    local riseConnection = nil
+    local shootConnection = nil
+    local originalTransparency = {}
+    local xRayEnabled = false
+    
+    local function getLaserCapeForSteal()
+        local character = LocalPlayer.Character
+        if not character then return nil end
+        
+        local backpack = LocalPlayer:FindFirstChild("Backpack")
+        local laserCape = nil
+        
+        if backpack then
+            for _, tool in pairs(backpack:GetChildren()) do
+                if tool:IsA("Tool") and (string.find(tool.Name:lower(), "laser") or string.find(tool.Name:lower(), "cape")) then
+                    laserCape = tool
+                    break
+                end
+            end
+        end
+        
+        if not laserCape then
+            for _, tool in pairs(character:GetChildren()) do
+                if tool:IsA("Tool") and (string.find(tool.Name:lower(), "laser") or string.find(tool.Name:lower(), "cape")) then
+                    laserCape = tool
+                    break
+                end
+            end
+        end
+        
+        return laserCape
+    end
+    
+    local function equipLaserCapeForSteal()
+        local laserCape = getLaserCapeForSteal()
+        if laserCape and laserCape.Parent == LocalPlayer.Backpack then
+            local humanoid = LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+            if humanoid then
+                humanoid:EquipTool(laserCape)
+            end
+        end
+        return laserCape
+    end
+    
+    local function activateXRay()
+        if xRayEnabled then return end
+        xRayEnabled = true
+        
+        originalTransparency = {}
+        
+        local plots = Workspace:FindFirstChild("Plots")
+        if plots then
+            for _, plot in pairs(plots:GetChildren()) do
+                for _, part in pairs(plot:GetDescendants()) do
+                    if part:IsA("BasePart") then
+                        local isBase = false
+                        local lowerName = part.Name:lower()
+                        
+                        if lowerName:find("base") or lowerName:find("plot") or lowerName:find("chão") or lowerName:find("ground") or lowerName:find("floor") then
+                            isBase = true
+                        end
+                        
+                        if part.Size.Magnitude > 20 then
+                            isBase = true
+                        end
+                        
+                        if isBase then
+                            originalTransparency[part] = part.Transparency
+                            part.Transparency = 0.7
+                        end
+                    end
+                end
+                
+                local animalPodiums = plot:FindFirstChild("AnimalPodiums")
+                if animalPodiums then
+                    for _, podium in pairs(animalPodiums:GetChildren()) do
+                        for _, part in pairs(podium:GetDescendants()) do
+                            if part:IsA("BasePart") then
+                                originalTransparency[part] = part.Transparency
+                                part.Transparency = 0.6
+                            end
+                        end
+                    end
+                end
+            end
+        end
+        
+        print("🔍 X-Ray ativado!")
+    end
+    
+    local function deactivateXRay()
+        if not xRayEnabled then return end
+        xRayEnabled = false
+        
+        for part, transparency in pairs(originalTransparency) do
+            if part and part.Parent then
+                part.Transparency = transparency
+            end
+        end
+        
+        originalTransparency = {}
+        print("🔍 X-Ray desativado!")
+    end
+    
+    local function useLaserCapeForSteal()
+        local success, result = pcall(function()
+            local character = LocalPlayer.Character
+            if not character then return false end
+            
+            local laserCape = getLaserCapeForSteal()
+            if not laserCape then return false end
+            
+            if laserCape.Parent == LocalPlayer.Backpack then
+                equipLaserCapeForSteal()
+                task.wait(0.2)
+            end
+            
+            local bestTarget = nil
+            local bestDistance = math.huge
+            local myRoot = character:FindFirstChild("HumanoidRootPart")
+            
+            if not myRoot then return false end
+            
+            for _, targetPlayer in pairs(Players:GetPlayers()) do
+                if targetPlayer ~= LocalPlayer and targetPlayer.Character then
+                    local targetCharacter = targetPlayer.Character
+                    local humanoid = targetCharacter:FindFirstChildOfClass("Humanoid")
+                    local head = targetCharacter:FindFirstChild("Head")
+                    
+                    if humanoid and humanoid.Health > 0 and head then
+                        local distance = (head.Position - myRoot.Position).Magnitude
+                        if distance < bestDistance and distance < 150 then
+                            bestDistance = distance
+                            bestTarget = targetCharacter
+                        end
+                    end
+                end
+            end
+            
+            if bestTarget then
+                local head = bestTarget:FindFirstChild("Head")
+                if head then
+                    local Net = require(ReplicatedStorage:WaitForChild("Packages").Net)
+                    Net:RemoteEvent("UseItem"):FireServer(head.Position, head)
+                    return true
+                end
+            end
+            
+            return false
+        end)
+        
+        return success
+    end
+    
+    local function startRising()
+        local character = LocalPlayer.Character
+        if not character then return end
+        
+        local humanoid = character:FindFirstChild("Humanoid")
+        local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+        
+        if not humanoid or not humanoidRootPart or humanoid.Health <= 0 then return end
+        
+        activateXRay()
+        equipLaserCapeForSteal()
+        
+        riseConnection = RunService.Heartbeat:Connect(function(dt)
+            if not isRising or not character or humanoid.Health <= 0 then
+                stopRising()
+                return
+            end
+            
+            humanoidRootPart.Velocity = Vector3.new(
+                humanoidRootPart.Velocity.X,
+                riseSpeed,
+                humanoidRootPart.Velocity.Z
+            )
+        end)
+        
+        shootConnection = RunService.Heartbeat:Connect(function()
+            if not isRising or not character or humanoid.Health <= 0 then
+                return
+            end
+            useLaserCapeForSteal()
+            task.wait(3)
+        end)
+    end
+    
+    local function stopRising()
+        deactivateXRay()
+        
+        if riseConnection then
+            riseConnection:Disconnect()
+            riseConnection = nil
+        end
+        
+        if shootConnection then
+            shootConnection:Disconnect()
+            shootConnection = nil
+        end
+        
+        local character = LocalPlayer.Character
+        if character then
+            local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
+            if humanoidRootPart then
+                humanoidRootPart.Velocity = Vector3.new(
+                    humanoidRootPart.Velocity.X,
+                    0,
+                    humanoidRootPart.Velocity.Z
+                )
+            end
+        end
+    end
+    
+    function StartStealFlorr()
+        isRising = true
+        startRising()
+        print("🌸 Steal a Florr ativado!")
+    end
+    
+    function StopStealFlorr()
+        isRising = false
+        stopRising()
+        print("🌸 Steal a Florr desativado!")
+    end
+
+    -- ==================== GO TO THE BEST FUNCIONAMENTO ====================
+    local GrappleHookSystem = {}
+    GrappleHookSystem.Enabled = false
+    GrappleHookSystem.Connections = {}
+    
+    local GoToBestHub = {}
+    GoToBestHub.Enabled = false
+    GoToBestHub.Connections = {}
+    GoToBestHub.currentBestPet = nil
+    GoToBestHub.closestBase = nil
+    GoToBestHub.isStopping = false
+    GoToBestHub.stopButton = nil
+    
+    -- Coordenadas das bases
+    GoToBestHub.superficieBases = {
+        ["Base Sup 1"] = Vector3.new(-479.5, 20.4, -103.1),
+        ["Base Sup 2"] = Vector3.new(-339.8, 20.4, -98.5),
+        ["Base Sup 3"] = Vector3.new(-340.3, 20.4, 6.0),
+        ["Base Sup 4"] = Vector3.new(-340.0, 20.4, 113.1),
+        ["Base Sup 5"] = Vector3.new(-339.7, 21.0, 221.8),
+        ["Base Sup 6"] = Vector3.new(-479.3, 20.4, 218.5),
+        ["Base Sup 7"] = Vector3.new(-478.5, 20.4, 116.3),
+        ["Base Sup 8"] = Vector3.new(-478.2, 20.4, 5.8)
+    }
+    
+    GoToBestHub.subterraneoBases = {
+        ["Base Sub 1"] = Vector3.new(-348.0, -5.6, 5.9),
+        ["Base Sub 2"] = Vector3.new(-349.2, -5.5, -100.3),
+        ["Base Sub 3"] = Vector3.new(-470.4, -5.5, -99.9),
+        ["Base Sub 4"] = Vector3.new(-471.2, -5.6, 6.6),
+        ["Base Sub 5"] = Vector3.new(-469.6, -5.6, 114.2),
+        ["Base Sub 6"] = Vector3.new(-469.4, -5.6, 222.0),
+        ["Base Sub 7"] = Vector3.new(-349.4, -5.6, 219.1),
+        ["Base Sub 8"] = Vector3.new(-348.4, -5.6, 112.8)
+    }
+    
+    function GrappleHookSystem:equipGrappleHook()
+        local char = LocalPlayer.Character
+        if not char then return nil end
+        
+        local backpack = LocalPlayer:FindFirstChild("Backpack")
+        if not backpack then return nil end
+        
+        local grappleHook = backpack:FindFirstChild("Grapple Hook") or char:FindFirstChild("Grapple Hook")
+        if not grappleHook then return nil end
+        
+        if grappleHook.Parent == backpack then
+            local humanoid = char:FindFirstChildOfClass("Humanoid")
+            if humanoid then
+                humanoid:EquipTool(grappleHook)
+            end
+        end
+        
+        return grappleHook
+    end
+    
+    function GrappleHookSystem:spamGrappleHook()
+        local REUseItem = ReplicatedStorage:FindFirstChild("Packages")
+        if REUseItem then
+            REUseItem = REUseItem:FindFirstChild("Net")
+            if REUseItem then
+                REUseItem = REUseItem:FindFirstChild("RE/UseItem")
+                if REUseItem then
+                    pcall(function()
+                        REUseItem:FireServer(0.23450689315795897)
+                    end)
+                end
+            end
+        end
+    end
+    
+    function GrappleHookSystem:cleanStop()
+        for name, conn in pairs(self.Connections) do
+            if conn then
+                pcall(function()
+                    conn:Disconnect()
+                end)
+            end
+        end
+        self.Connections = {}
+    end
+    
+    function GrappleHookSystem:start()
+    self:cleanStop()
+    self.Enabled = true
+
+    -- 🔥 COMPRA AUTOMÁTICA ANTES DE EQUIPAR
+    self:buyGrappleHook()
+    task.wait(0.2)
+
+    self:equipGrappleHook()
+        
+        self.Connections.equip = RunService.Heartbeat:Connect(function()
+            if not self.Enabled then return end
+            task.wait(0.1)
+            self:equipGrappleHook()
+        end)
+        
+        self.Connections.spam = RunService.Heartbeat:Connect(function()
+            if not self.Enabled then return end
+            task.wait(0.05)
+            self:spamGrappleHook()
+        end)
+    end
+    
+    function GrappleHookSystem:stop()
+        self.Enabled = false
+        self:cleanStop()
+    end
+    
+    function GoToBestHub:createStopButton()
+        if self.stopButton then
+            self.stopButton:Destroy()
+        end
+        
+        local stopBtn = Instance.new("TextButton")
+        stopBtn.Size = UDim2.new(0, 200, 0, 40)
+        stopBtn.Position = UDim2.new(0, 10, 0, 10)
+        stopBtn.BackgroundColor3 = Color3.fromRGB(200, 60, 60)
+        stopBtn.Text = "Parar Go to Best?"
+        stopBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+        stopBtn.TextSize = 14
+        stopBtn.Font = Enum.Font.GothamBold
+        stopBtn.Parent = screenGui
+        
+        local corner = Instance.new("UICorner")
+        corner.CornerRadius = UDim.new(0, 8)
+        corner.Parent = stopBtn
+        
+        stopBtn.MouseButton1Click:Connect(function()
+            print("🛑 Usuário clicou para parar!")
+            self:Toggle()
+        end)
+        
+        self.stopButton = stopBtn
+    end
+    
+    function GoToBestHub:removeStopButton()
+        if self.stopButton then
+            self.stopButton:Destroy()
+            self.stopButton = nil
+        end
+    end
+    
+    function GoToBestHub:detectarNivel(posicaoY)
+        if posicaoY < 0 then
+            return "subterraneo"
+        else
+            return "superficie"
+        end
+    end
+    
+    function GoToBestHub:findClosestBaseByLevel(brainrotPosition)
+        local closestBaseName = nil
+        local closestBasePos = nil
+        local closestDistance = math.huge
+        local nivel = self:detectarNivel(brainrotPosition.Y)
+        
+        local coordenadasParaUsar = nivel == "superficie" and self.superficieBases or self.subterraneoBases
+        
+        for baseName, basePosition in pairs(coordenadasParaUsar) do
+            local distance = (brainrotPosition - basePosition).Magnitude
+            if distance < closestDistance then
+                closestDistance = distance
+                closestBaseName = baseName
+                closestBasePos = basePosition
+            end
+        end
+        
+        if closestBaseName then
+            print("CLOSEST BASE: " .. closestBaseName .. " - Nível: " .. nivel)
+            return {
+                name = closestBaseName,
+                position = closestBasePos,
+                distance = closestDistance,
+                nivel = nivel
+            }
+        end
+        
+        return nil
+    end
+    
+    function GoToBestHub:extractValue(text)
+        if not text then return 0 end
+        local clean = text:gsub("[%$,/s]", ""):gsub(",", "")
+        local mult = 1
+        if clean:match("[kK]") then
+            mult = 1e3
+            clean = clean:gsub("[kK]", "")
+        elseif clean:match("[mM]") then
+            mult = 1e6
+            clean = clean:gsub("[mM]", "")
+        elseif clean:match("[bB]") then
+            mult = 1e9
+            clean = clean:gsub("[bB]", "")
+        elseif clean:match("[tT]") then
+            mult = 1e12
+            clean = clean:gsub("[tT]", "")
+        end
+        local num = tonumber(clean)
+        return num and num * mult or 0
+    end
+    
+    function GoToBestHub:findMostExpensiveBrainrot()
+        if self.isStopping then return nil end
+        local allPets = {}
+        for _, obj in ipairs(Workspace:GetDescendants()) do
+            if self.isStopping then break end
+            if obj.Name == "AnimalOverhead" then
+                local petValue, petName = 0, "Brainrot"
+                for _, child in ipairs(obj:GetChildren()) do
+                    if child:IsA("TextLabel") then
+                        local text = child.Text
+                        if text and text:find("$") and text:find("/s") then
+                            petValue = self:extractValue(text)
+                        end
+                        if child.Name == "DisplayName" and text ~= "" then
+                            petName = text
+                        end
+                    end
+                end
+                local position = nil
+                local current = obj.Parent
+                while current and current ~= Workspace do
+                    if current:IsA("BasePart") then
+                        position = current.Position
+                        break
+                    end
+                    current = current.Parent
+                end
+                if position and petValue > 0 then
+                    table.insert(allPets, {
+                        position = position,
+                        name = petName,
+                        value = petValue,
+                        nivel = self:detectarNivel(position.Y)
+                    })
+                end
+            end
+        end
+        if #allPets > 0 and not self.isStopping then
+            table.sort(allPets, function(a, b) return a.value > b.value end)
+            local bestPet = allPets[1]
+            print("MOST EXPENSIVE: " .. bestPet.name .. " - $" .. bestPet.value .. "/s")
+            return bestPet
+        end
+        return nil
+    end
+    
+    function GoToBestHub:flyToPosition(targetPos, speed)
+        if self.isStopping then return 0 end
+        local char = LocalPlayer.Character
+        if not char then return 0 end
+        local hrp = char:FindFirstChild("HumanoidRootPart")
+        if not hrp then return 0 end
+        local direction = (targetPos - hrp.Position)
+        if direction.Magnitude > 0 then
+            direction = direction.Unit
+        else
+            direction = Vector3.new(0, 0, 0)
+        end
+        hrp.AssemblyLinearVelocity = direction * speed
+        return (hrp.Position - targetPos).Magnitude
+    end
+    
+    function GoToBestHub:stabilizePlayer()
+        local char = LocalPlayer.Character
+        if not char then return end
+        local hrp = char:FindFirstChild("HumanoidRootPart")
+        if not hrp then return end
+        hrp.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+    end
+    
+    function GoToBestHub:cleanStop()
+        print("🛑 PARANDO GO TO BEST...")
+        self.isStopping = true
+        
+        GrappleHookSystem:stop()
+        self:removeStopButton()
+        
+        for name, conn in pairs(self.Connections) do
+            if conn then
+                conn:Disconnect()
+                self.Connections[name] = nil
+            end
+        end
+        self.currentBestPet = nil
+        self.closestBase = nil
+        self:stabilizePlayer()
+        task.wait(0.1)
+        self.isStopping = false
+        print("✅ GO TO BEST PARADO!")
+    end
+    
+    function GoToBestHub:startGoToBest()
+        print("🚀 INICIANDO GO TO BEST!")
+        self.isStopping = false
+        
+        -- Criar botão de parar
+        self:createStopButton()
+        
+        self.currentBestPet = self:findMostExpensiveBrainrot()
+        if not self.currentBestPet then
+            print("❌ Nenhum Brainrot encontrado!")
+            self:Toggle()
+            return
+        end
+        
+        self.closestBase = self:findClosestBaseByLevel(self.currentBestPet.position)
+        if not self.closestBase then
+            print("❌ Nenhuma base encontrada!")
+            self:Toggle()
+            return
+        end
+        
+        print("📍 INDO PARA: " .. self.closestBase.name)
+        
+        GrappleHookSystem:start()
+        
+        task.wait(0.0001)
+        
+        self.Connections.movement = RunService.Heartbeat:Connect(function()
+            if self.isStopping or not self.Enabled then return end
+            local char = LocalPlayer.Character
+            if not char then return end
+            local hrp = char:FindFirstChild("HumanoidRootPart")
+            if not hrp then return end
+            
+            if self.closestBase and self.closestBase.position then
+                local targetPos = self.closestBase.position
+                local distance = (hrp.Position - targetPos).Magnitude
+                
+                local speed = gotoBestMode == "tp" and 300 or 168
+                
+                self:flyToPosition(targetPos, speed)
+                
+                if distance < 8 then
+                    print("✅ CHEGOU NA " .. self.closestBase.name .. "!")
+                    task.wait(0.00001)
+                    self:Toggle()
+                end
+            else
+                if not self.isStopping then
+                    self.currentBestPet = self:findMostExpensiveBrainrot()
+                    if self.currentBestPet then
+                        self.closestBase = self:findClosestBaseByLevel(self.currentBestPet.position)
+                    end
+                end
+            end
+        end)
+    end
+    
+    function GoToBestHub:Toggle()
+        if self.isStopping then
+            print("⏳ Aguardando parada completa...")
+            return
+        end
+        self.Enabled = not self.Enabled
+        if self.Enabled then
+            print("✅ Go to the Best: LIGADO")
+            self:startGoToBest()
+        else
+            print("❌ Go to the Best: DESLIGADO")
+            self:cleanStop()
+        end
+    end
+
+    -- ==================== TP TO THE BEST FUNCIONAMENTO ====================
+
+function GrappleHookSystem:buyGrappleHook()
+    local backpack = LocalPlayer:FindFirstChild("Backpack")
+    local char = LocalPlayer.Character
+
+    if (backpack and backpack:FindFirstChild("Grapple Hook")) 
+    or (char and char:FindFirstChild("Grapple Hook")) then
+        return -- já tem, não compra igual um desesperado
+    end
+
+    pcall(function()
+        ReplicatedStorage
+            :WaitForChild("Packages")
+            :WaitForChild("Net")
+            :WaitForChild("RF/CoinsShopService/RequestBuy")
+            :InvokeServer("Grapple Hook")
+    end)
+end
+
+    local TPToBestHub = {}
+    TPToBestHub.Enabled = false
+    TPToBestHub.Connections = {}
+    TPToBestHub.isStopping = false
+    TPToBestHub.hasReachedHeight = false
+    TPToBestHub.targetHeight = nil
+    TPToBestHub.currentBestPet = nil
+    TPToBestHub.stopButton = nil
+    
+    -- Usar as mesmas coordenadas do GoToBest
+    TPToBestHub.superficieCoordinates = {
+        ["Base 1"] = Vector3.new(-479.5, 10.4, -103.1),
+        ["Base 2"] = Vector3.new(-339.8, 10.4, -98.5),
+        ["Base 3"] = Vector3.new(-340.3, 10.4, 6.0),
+        ["Base 4"] = Vector3.new(-340.0, 10.4, 113.1),
+        ["Base 5"] = Vector3.new(-339.7, 11.0, 221.8),
+        ["Base 6"] = Vector3.new(-479.3, 10.4, 218.5),
+        ["Base 7"] = Vector3.new(-478.5, 10.4, 116.3),
+        ["Base 8"] = Vector3.new(-478.2, 10.4, 5.8)
+    }
+    
+    TPToBestHub.subterraneoCoordinates = {
+        ["Base Sub 1"] = Vector3.new(-348.0, -5.6, 5.9),
+        ["Base Sub 2"] = Vector3.new(-349.2, -5.5, -100.3),
+        ["Base Sub 3"] = Vector3.new(-470.4, -5.5, -99.9),
+        ["Base Sub 4"] = Vector3.new(-471.2, -5.6, 6.6),
+        ["Base Sub 5"] = Vector3.new(-469.6, -5.6, 114.2),
+        ["Base Sub 6"] = Vector3.new(-469.4, -5.6, 222.0),
+        ["Base Sub 7"] = Vector3.new(-349.4, -5.6, 219.1),
+        ["Base Sub 8"] = Vector3.new(-348.4, -5.6, 112.8)
+    }
+    
+    function TPToBestHub:createStopButton()
+        if self.stopButton then
+            self.stopButton:Destroy()
+        end
+        
+        local stopBtn = Instance.new("TextButton")
+        stopBtn.Size = UDim2.new(0, 200, 0, 40)
+        stopBtn.Position = UDim2.new(0, 10, 0, 60)
+        stopBtn.BackgroundColor3 = Color3.fromRGB(200, 60, 60)
+        stopBtn.Text = "Parar TP to Best?"
+        stopBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+        stopBtn.TextSize = 14
+        stopBtn.Font = Enum.Font.GothamBold
+        stopBtn.Parent = screenGui
+        
+        local corner = Instance.new("UICorner")
+        corner.CornerRadius = UDim.new(0, 8)
+        corner.Parent = stopBtn
+        
+        stopBtn.MouseButton1Click:Connect(function()
+            print("🛑 Usuário clicou para parar TP!")
+            self:Toggle()
+        end)
+        
+        self.stopButton = stopBtn
+    end
+    
+    function TPToBestHub:removeStopButton()
+        if self.stopButton then
+            self.stopButton:Destroy()
+            self.stopButton = nil
+        end
+    end
+    
+    function TPToBestHub:detectarNivel(posicaoY)
+        if posicaoY < 0 then
+            return "subterraneo"
+        else
+            return "superficie"
+        end
+    end
+    
+    function TPToBestHub:findClosestBaseByLevel(targetPosition, nivel)
+        local closestBaseName = nil
+        local closestBasePos = nil
+        local closestDistance = math.huge
+        
+        local coordenadasParaUsar = nivel == "superficie" and self.superficieCoordinates or self.subterraneoCoordinates
+        
+        for baseName, baseCoord in pairs(coordenadasParaUsar) do
+            local distance = (targetPosition - baseCoord).Magnitude
+            if distance < closestDistance then
+                closestDistance = distance
+                closestBaseName = baseName
+                closestBasePos = baseCoord
+            end
+        end
+        
+        return closestBaseName, closestBasePos, nivel
+    end
+    
+    function TPToBestHub:extrairValorGTB(texto)
+        if not texto then return 0 end
+        local clean = texto:gsub("[%$,/s]", ""):gsub(",", "")
+        local mult = 1
+        if clean:match("[kK]") then
+            mult = 1e3
+            clean = clean:gsub("[kK]", "")
+        elseif clean:match("[mM]") then
+            mult = 1e6
+            clean = clean:gsub("[mM]", "")
+        elseif clean:match("[bB]") then
+            mult = 1e9
+            clean = clean:gsub("[bB]", "")
+        elseif clean:match("[tT]") then
+            mult = 1e12
+            clean = clean:gsub("[tT]", "")
+        end
+        local num = tonumber(clean)
+        return num and num * mult or 0
+    end
+    
+    function TPToBestHub:findMostExpensiveBrainrot()
+        if self.isStopping then return nil end
+        
+        local allPets = {}
+        
+        for _, obj in ipairs(Workspace:GetDescendants()) do
+            if self.isStopping then break end
+            
+            if obj.Name == "AnimalOverhead" then
+                local petValue = 0
+                local petName = "Brainrot"
+                
+                for _, child in ipairs(obj:GetChildren()) do
+                    if child:IsA("TextLabel") then
+                        local text = child.Text
+                        if text and text:find("$") and text:find("/s") then
+                            petValue = self:extrairValorGTB(text)
+                        end
+                        
+                        if child.Name == "DisplayName" and text ~= "" then
+                            petName = text
+                        end
+                    end
+                end
+                
+                local position = nil
+                local current = obj.Parent
+                while current and current ~= Workspace do
+                    if current:IsA("BasePart") then
+                        position = current.Position
+                        break
+                    end
+                    current = current.Parent
+                end
+                
+                if position and petValue > 0 then
+                    local nivel = self:detectarNivel(position.Y)
+                    local closestBaseName, closestBasePos, nivelDetectado = self:findClosestBaseByLevel(position, nivel)
+                    
+                    table.insert(allPets, {
+                        position = position,
+                        name = petName,
+                        value = petValue,
+                        baseName = closestBaseName,
+                        basePosition = closestBasePos,
+                        distanceToBase = (position - closestBasePos).Magnitude,
+                        nivel = nivelDetectado
+                    })
+                end
+            end
+        end
+        
+        if #allPets > 0 and not self.isStopping then
+            table.sort(allPets, function(a, b)
+                return a.value > b.value
+            end)
+            
+            local bestPet = allPets[1]
+            return bestPet
+        end
+        
+        return nil
+    end
+    
+    function TPToBestHub:equiparGrappleHook()
+        if self.isStopping then return nil end
+        local char = LocalPlayer.Character
+        if not char then return nil end
+        
+        local backpack = LocalPlayer:FindFirstChild("Backpack")
+        if not backpack then return nil end
+        
+        local grappleHook = backpack:FindFirstChild("Grapple Hook") or char:FindFirstChild("Grapple Hook")
+        if not grappleHook then return nil end
+        
+        if grappleHook.Parent == backpack then
+            local humanoid = char:FindFirstChildOfClass("Humanoid")
+            if humanoid then
+                humanoid:EquipTool(grappleHook)
+                print("🪝 Grapple Hook equipado!")
+                return grappleHook
+            end
+        end
+        
+        return grappleHook
+    end
+    
+    function TPToBestHub:equiparTapeteVoador()
+        if self.isStopping then return nil end
+        local char = LocalPlayer.Character
+        if not char then return nil end
+        
+        local backpack = LocalPlayer:FindFirstChild("Backpack")
+        if not backpack then return nil end
+        
+        local flyingCarpet = backpack:FindFirstChild("Flying Carpet")
+        if not flyingCarpet then
+            for _, item in ipairs(backpack:GetChildren()) do
+                if (item.Name:lower():find("flying") or item.Name:lower():find("carpet")) and item:IsA("Tool") then
+                    flyingCarpet = item
+                    break
+                end
+            end
+        end
+        
+        if flyingCarpet then
+            local humanoide = char:FindFirstChildOfClass("Humanoid")
+            if humanoide then
+                humanoide:EquipTool(flyingCarpet)
+                print("🧳 Flying Carpet equipado!")
+                return flyingCarpet
+            end
+        end
+        return nil
+    end
+    
+    function TPToBestHub:voarPrimeiro()
+        if self.isStopping then return end
+        
+        local char = LocalPlayer.Character
+        if not char then return end
+        
+        local hrp = char:FindFirstChild("HumanoidRootPart")
+        if not hrp then return end
+        
+        -- Equipar Grapple Hook RAPIDAMENTE
+        self:equiparGrappleHook()
+        task.wait(0.2)
+        
+        local startY = hrp.Position.Y
+        local targetY = startY + 20
+        
+        print("⬆️ Subindo 20 studs...")
+        
+        -- Subir usando CFrame de forma controlada
+        for i = 1, 20 do
+            if self.isStopping then break end
+            
+            local currentPos = hrp.Position
+            hrp.CFrame = CFrame.new(currentPos.X, currentPos.Y + 1, currentPos.Z)
+            task.wait(0.05)
+        end
+        
+        -- Parar movimento
+        hrp.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+        
+        print("✅ Chegou na altura ideal!")
+        
+        -- Trocar para Flying Carpet RAPIDAMENTE
+        task.wait(0.2)
+        self:equiparTapeteVoador()
+        task.wait(0.2)
+    end
+    
+    function TPToBestHub:teleportarParaMelhorBrainrot()
+        if self.isStopping then return end
+        
+        local char = LocalPlayer.Character
+        if not char then return end
+        
+        local humanoidRootPart = char:FindFirstChild("HumanoidRootPart")
+        if not humanoidRootPart then return end
+        
+        if not self.currentBestPet then
+            return
+        end
+        
+        -- Flying Carpet já foi equipado na função voarPrimeiro
+        print("🎯 Teleportando para a coordenada...")
+        
+        if self.currentBestPet.basePosition then
+            humanoidRootPart.CFrame = CFrame.new(self.currentBestPet.basePosition)
+            print("✅ TELEPORTADO PARA COORDENADA!")
+            print("📍 Nível: " .. (self.currentBestPet.nivel == "superficie" and "SUPERFÍCIE 🌞" or "SUBTERRÂNEO 🕳"))
+            print("🎯 Base: " .. self.currentBestPet.baseName)
+            print("🧠 Brainrot: " .. self.currentBestPet.name)
+            print("💰 Valor: $" .. self.currentBestPet.value)
+        else
+            humanoidRootPart.CFrame = CFrame.new(self.currentBestPet.position)
+            print("✅ TELEPORTADO DIRETAMENTE PARA O BRAINROT!")
+        end
+        
+        task.wait(0.2)
+        self:Toggle()
+    end
+    
+    function TPToBestHub:cleanStop()
+        print("🛑 PARANDO TP TO BEST...")
+        self.isStopping = true
+        self.hasReachedHeight = false
+        self.targetHeight = nil
+        self.currentBestPet = nil
+        
+        self:removeStopButton()
+        
+        for nome, conexao in pairs(self.Connections) do
+            if conexao then
+                conexao:Disconnect()
+                self.Connections[nome] = nil
+            end
+        end
+        
+        task.wait(0.2)
+        self.isStopping = false
+        print("✅ TP TO BEST PARADO!")
+    end
+    
+    function TPToBestHub:iniciarSistema()
+        self.isStopping = false
+        self.hasReachedHeight = false
+        self.targetHeight = nil
+        
+        self:createStopButton()
+        
+        print("🔍 Procurando o Brainrot mais valioso...")
+        
+        self.currentBestPet = self:findMostExpensiveBrainrot()
+        
+        if not self.currentBestPet then
+            print("❌ Nenhum Brainrot encontrado!")
+            self:Toggle()
+            return
+        end
+        
+        print("🧠 MELHOR BRAINROT ENCONTRADO!")
+        print("📍 Nível: " .. (self.currentBestPet.nivel == "superficie" and "SUPERFÍCIE 🌞" or "SUBTERRÂNEO 🕳"))
+        print("🎯 Base mais próxima: " .. self.currentBestPet.baseName)
+        print("📛 Nome: " .. self.currentBestPet.name)
+        print("💰 Valor: $" .. self.currentBestPet.value)
+        
+        task.wait(0.001)
+        
+        self.Connections.tp = RunService.Heartbeat:Connect(function()
+            if self.isStopping or not self.Enabled then return end
+            
+            if not self.hasReachedHeight then
+                self:voarPrimeiro()
+                self.hasReachedHeight = true
+                
+                task.wait(0.01)
+                self:teleportarParaMelhorBrainrot()
+            end
+        end)
+    end
+    
+    function TPToBestHub:Toggle()
+        if self.isStopping then
+            print("⏳ Aguardando parada completa...")
+            return
+        end
+        self.Enabled = not self.Enabled
+        if self.Enabled then
+            print("✅ TP to the Best: LIGADO")
+            self:iniciarSistema()
+        else
+            print("❌ TP to the Best: DESLIGADO")
+            self:cleanStop()
+        end
+    end
+
+    desyncBtn.MouseButton1Click:Connect(function()
+        desyncActive = not desyncActive
+        desyncBtn.BackgroundColor3 = desyncActive and Color3.fromRGB(0, 200, 100) or Color3.fromRGB(0, 80, 160)
+        
+        if desyncActive then
+            DesyncV3Start()
+            -- Desativar após usar (é um efeito único)
+            task.wait(2)
+            desyncActive = false
+            desyncBtn.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+        end
+    end)
+
+    infJumpBtn.MouseButton1Click:Connect(function()
+        infJumpActive = not infJumpActive
+        infJumpBtn.BackgroundColor3 = infJumpActive and Color3.fromRGB(0, 200, 100) or Color3.fromRGB(0, 80, 160)
+        
+        if infJumpActive then
+            StartInfJump()
+        else
+            StopInfJump()
+        end
+    end)
+
+    stealFlorrBtn.MouseButton1Click:Connect(function()
+        stealFlorrActive = not stealFlorrActive
+        stealFlorrBtn.BackgroundColor3 = stealFlorrActive and Color3.fromRGB(0, 200, 100) or Color3.fromRGB(0, 80, 160)
+        
+        if stealFlorrActive then
+            StartStealFlorr()
+        else
+            StopStealFlorr()
+        end
+    end)
+
+    gotoBestBtn.MouseButton1Click:Connect(function()
+        gotoBestActive = not gotoBestActive
+        gotoBestBtn.BackgroundColor3 = gotoBestActive and Color3.fromRGB(0, 200, 100) or Color3.fromRGB(0, 80, 160)
+        
+        if gotoBestActive then
+            if gotoBestMode == "go" then
+                GoToBestHub:Toggle()
+            else
+                TPToBestHub:Toggle()
+            end
+        else
+            if gotoBestMode == "go" and GoToBestHub.Enabled then
+                GoToBestHub:Toggle()
+            elseif gotoBestMode == "tp" and TPToBestHub.Enabled then
+                TPToBestHub:Toggle()
+            end
+        end
+    end)
+
+    gotoBestToggle.MouseButton1Click:Connect(function()
+        -- Verificar se está ativo e desativar primeiro
+        if gotoBestActive then
+            if gotoBestMode == "go" and GoToBestHub.Enabled then
+                GoToBestHub:Toggle()
+            elseif gotoBestMode == "tp" and TPToBestHub.Enabled then
+                TPToBestHub:Toggle()
+            end
+            gotoBestActive = false
+            gotoBestBtn.BackgroundColor3 = Color3.fromRGB(0, 80, 160)
+        end
+        
+        -- Alternar modo
+        if gotoBestMode == "go" then
+            gotoBestMode = "tp"
+            gotoBestBtn.Text = "TP to the Best"
+        else
+            gotoBestMode = "go"
+            gotoBestBtn.Text = "Go to the Best"
+        end
+    end)
+
+    flyBtn.MouseButton1Click:Connect(function()
+        flyActive = not flyActive
+        flyBtn.BackgroundColor3 = flyActive and Color3.fromRGB(0, 200, 100) or Color3.fromRGB(0, 80, 160)
+    end)
+
+    stealerLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+        stealerFrame.Size = UDim2.new(0, stealerFrame.Size.X.Offset, 0, stealerLayout.AbsoluteContentSize.Y + 10)
+    end)
+end
+
+local function toggleGUIs()
+    mainFrame.Visible = not mainFrame.Visible
+    if stealerFrame then
+        stealerFrame.Visible = mainFrame.Visible
+    end
+end
+
+iconButton.MouseButton1Click:Connect(toggleGUIs)
+
+-- Conectar os botões reorganizados
+espBaseBtn.MouseButton1Click:Connect(toggleESPBase)
+espPlayerBtn.MouseButton1Click:Connect(toggleESPPlayer)
+espBestBtn.MouseButton1Click:Connect(toggleESPBest)
+rainbowBaseBtn.MouseButton1Click:Connect(toggleRainbowBase)
+lineBaseBtn.MouseButton1Click:Connect(toggleLineBase)
+laserCapBtn.MouseButton1Click:Connect(toggleLaserCap)
+antiTurretBtn.MouseButton1Click:Connect(toggleAntiTurret)
+xrayBtn.MouseButton1Click:Connect(toggleXray)
+antiBeeBtn.MouseButton1Click:Connect(toggleAntiBee)
+speedBoostBtn.MouseButton1Click:Connect(toggleSpeedBoost)
+autoKickBtn.MouseButton1Click:Connect(toggleAutoKick)
+
+stealerMenuBtn.MouseButton1Click:Connect(function()
+    if stealerFrame then
+        stealerFrame.Visible = not stealerFrame.Visible
+    end
+end)
+
+createStealerMenu()
+
+-- Inicializar ESP Player para jogadores já existentes
+for _, player in ipairs(Players:GetPlayers()) do
+    if player ~= LocalPlayer then
+        criarESPPlayer(player)
+    end
+end
+
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+    if gameProcessed then return end
+    if input.KeyCode == Enum.KeyCode.RightShift then
+        toggleGUIs()
+    end
+end)
+
+print("dxvz7dt 👑 carregado com sucesso!")
+print("Hotkey: RightShift para mostrar/ocultar")
+print("Tiktok: dxvz7dt 👑")
+
